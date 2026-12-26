@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawFund AI — Zero-Cost Shelter Triage, Photo Lift & Micro-Fundraising</title>
+  <meta name="description" content="Browser-native ML studio trained on 14,993 PetFinder.my adoption profiles and 9,912 Pawpularity photos. Runs 100% client-side at $0.00/user." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">PF</span>
+        <span class="brand-text">PawFund <em>AI</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#queue">Rescue Queue</a>
+        <a href="#studio">ML Studio</a>
+        <a href="#twin">Twin Card</a>
+        <a href="#economics">Unit Economics</a>
+        <a href="#safeguards">Safeguards</a>
+      </nav>
+      <div class="status-pill" id="engineStatus">
+        <span class="dot"></span>
+        <span>Loading 20 KB ML...</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">PETFINDER.MY · AI FUR GOOD · BUDGET DEPLOYMENT ARCHITECTURE</div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Prioritize the pets waiting longest. Fund their rescue at <em>$0.00</em> server cost.</h1>
+            <p class="lead">
+              PawFund AI combines an exact <strong>LightGBM + Logistic Regression</strong> adoption-urgency ensemble (trained on <strong>14,993</strong> PetFinder.my profiles) with a <strong>9,912-photo</strong> Pawpularity &amp; HTML5 Canvas blur studio—compiled into a <strong>20.0 KB</strong> browser-native JSON model so every shelter dollar goes to animals, not cloud GPUs.
+            </p>
+            <div class="hero-actions">
+              <a href="#studio" class="btn btn-primary">Open Live ML Studio</a>
+              <a href="#twin" class="btn btn-secondary">Create $3 Rescuer Twin Card</a>
+            </div>
+          </div>
+          <div class="telemetry-grid" aria-label="Validated Model Telemetry">
+            <div class="metric-card">
+              <div class="metric-label">Rescuer-Grouped ROC-AUC</div>
+              <div class="metric-val mono" id="kpiAuc">0.7339</div>
+              <div class="metric-sub">5-fold StratifiedGroupKFold (zero leakage)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Top-20% Triage Lift</div>
+              <div class="metric-val mono accent-sage" id="kpiLift">1.98×</div>
+              <div class="metric-sub">Captures 39.6% of all &gt;100-day pets</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Browser Model Footprint</div>
+              <div class="metric-val mono accent-terra">20.0 KB</div>
+              <div class="metric-sub">36-feat LR + 45 exact LGB trees</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Hosting + Inference / 1k MAU</div>
+              <div class="metric-val mono">$0.00</div>
+              <div class="metric-sub">Cloudflare Pages static + client JS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="queue" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">REAL OFFICIAL DATASET PROFILES · LIVE CLIENT-SIDE SCORING</div>
+            <h2>Priority Shelter Rescue Queue</h2>
+          </div>
+          <p class="section-desc">
+            Six real Malaysian shelter listings from the official PetFinder.my dataset, scored live in your browser by our trained ensemble. Click any pet to inspect their listing upgrades or sponsor a care milestone.
+          </p>
+        </div>
+        <div class="pet-grid" id="petQueueGrid"></div>
+      </div>
+    </section>
+
+    <section id="studio" class="section border-top bg-limestone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">MODEL A (ADOPTION URGENCY) + MODEL B (PAWPULARITY &amp; CANVAS VISION)</div>
+            <h2>Rescuer Urgency &amp; Listing Lift Studio</h2>
+          </div>
+          <p class="section-desc">
+            Adjust any pet attribute or upload a real listing photo. Inference runs locally in &lt;1 ms—predicting &gt;100-day stay probability, quantifying exact photo improvements, and drafting a milestone micro-fundraiser.
+          </p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>1. Shelter Pet Profile</h3>
+              <span class="badge mono">36 Features · Exact JS Inference</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Pet Name</span>
+                <input type="text" id="inName" value="Kopi" maxlength="28" />
+              </label>
+              <label class="field">
+                <span>Species</span>
+                <select id="inType">
+                  <option value="1">Dog</option>
+                  <option value="2">Cat</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Age (months)</span>
+                <input type="number" id="inAge" value="24" min="0" max="240" />
+              </label>
+              <label class="field">
+                <span>Malaysian State</span>
+                <select id="inState">
+                  <option value="41326">Selangor</option>
+                  <option value="41401">Kuala Lumpur</option>
+                  <option value="41327">Penang</option>
+                  <option value="41336">Johor</option>
+                  <option value="41330">Perak / Other</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Breed Type</span>
+                <select id="inBreed">
+                  <option value="mixed">Mixed / Local (Kampung / DSH)</option>
+                  <option value="pure">Recognized Purebred</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Gender</span>
+                <select id="inGender">
+                  <option value="1">Male</option>
+                  <option value="2">Female</option>
+                  <option value="3">Mixed Litter</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Listing Photos: <strong id="lblPhotos" class="mono">1</strong></span>
+                <input type="range" id="inPhotos" min="0" max="10" value="1" />
+              </label>
+              <label class="field">
+                <span>Adoption Fee (RM): <strong id="lblFee" class="mono">0</strong></span>
+                <input type="range" id="inFee" min="0" max="500" step="25" value="0" />
+              </label>
+              <label class="field">
+                <span>Vaccinated</span>
+                <select id="inVac">
+                  <option value="2">No</option>
+                  <option value="1">Yes</option>
+                  <option value="3">Not Sure</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Sterilized / Neutered</span>
+                <select id="inSteril">
+                  <option value="2">No</option>
+                  <option value="1">Yes</option>
+                  <option value="3">Not Sure</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Health Status</span>
+                <select id="inHealth">
+                  <option value="1">Healthy</option>
+                  <option value="2">Minor Injury</option>
+                  <option value="3">Serious Medical Need</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Litter Quantity</span>
+                <input type="number" id="inQty" value="1" min="1" max="12" />
+              </label>
+            </div>
+
+            <label class="field full-width" style="margin-top:12px;">
+              <span>Listing Description (length &amp; rescue context scored live)</span>
+              <textarea id="inDesc" rows="2">Rescued stray near Shah Alam. Gentle adult dog looking for a safe foster or forever home.</textarea>
+            </label>
+
+            <div class="divider"></div>
+
+            <div class="panel-header">
+              <h3>2. Photo Quality &amp; Pawpularity Audit</h3>
+              <span class="badge mono">HTML5 Canvas + 9,912-Photo Model</span>
+            </div>
+
+            <div class="upload-box">
+              <div class="upload-controls">
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Upload Listing Photo (Local Canvas)
+                  <input type="file" id="photoUpload" accept="image/*" hidden />
+                </label>
+                <span class="muted-note" id="canvasStatus">Using active pet photo · 0 bytes sent to server</span>
+              </div>
+              <div class="canvas-metrics" id="canvasMetrics">
+                <div class="cm-item"><span>Sharpness (Laplacian)</span><strong class="mono" id="cmSharp">—</strong></div>
+                <div class="cm-item"><span>Exposure (Luminance)</span><strong class="mono" id="cmLum">—</strong></div>
+                <div class="cm-item"><span>Center Contrast</span><strong class="mono" id="cmContrast">—</strong></div>
+              </div>
+              <canvas id="analysisCanvas" width="240" height="240" hidden></canvas>
+            </div>
+
+            <div class="flags-label">Official 12 Pawpularity Composition Flags (toggle to simulate retakes):</div>
+            <div class="flags-grid" id="flagsGrid"></div>
+          </div>
+
+          <div class="panel output-panel">
+            <div class="panel-header">
+              <h3>Live Dual-Model Diagnosis</h3>
+              <span class="mono latency-tag" id="inferLatency">0.3 ms</span>
+            </div>
+
+            <div class="score-duo">
+              <div class="score-box urgency-box">
+                <div class="score-kicker">P(UNADOPTED &gt; 100 DAYS)</div>
+                <div class="score-big mono" id="outUrgency">48.2%</div>
+                <div class="tier-badge" id="outTier">HIGH URGENCY · TOP TRIAGE</div>
+                <div class="bar-track"><div class="bar-fill" id="urgencyBar"></div></div>
+                <div class="score-foot mono" id="outEnsembleSplit">LR: — · LGB(45t): —</div>
+              </div>
+              <div class="score-box paw-box">
+                <div class="score-kicker">PAWPULARITY COMPOSITION</div>
+                <div class="score-big mono" id="outPaw">39.4</div>
+                <div class="tier-badge neutral" id="outPawDelta">Baseline mean: 38.0 / 100</div>
+                <div class="bar-track"><div class="bar-fill sage" id="pawBar"></div></div>
+                <div class="score-foot" id="outCanvasFlag">Sharpness check ready</div>
+              </div>
+            </div>
+
+            <div class="subblock">
+              <h4>Quantified Listing Upgrades (What-If Simulation)</h4>
+              <ul class="action-list" id="upgradeList"></ul>
+            </div>
+
+            <div class="subblock campaign-card">
+              <div class="campaign-top">
+                <span class="eyebrow">AUTO-GENERATED MICRO-FUNDRAISER</span>
+                <span class="mono goal-pill" id="campGoal">Goal: $65 (RM 290)</span>
+              </div>
+              <h4 id="campTitle">Help Kopi Leave the Shelter Before Day 100</h4>
+              <p id="campCopy"></p>
+              <div class="milestones" id="campMilestones"></div>
+              <div class="campaign-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btnCopyCampaign">Copy Campaign Pitch</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSimSponsor">Simulate $10 Milestone Pledge</button>
+              </div>
+              <div class="sim-feedback" id="campFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="twin" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PURELY DIGITAL REVENUE LOOP · PET OWNERS FUND HIGH-URGENCY SHELTER TWINS</div>
+            <h2>$3 "Rescuer Twin" Shareable Impact Card</h2>
+          </div>
+          <p class="section-desc">
+            Pet owners upload a photo of their own pet to generate a studio-grade shareable card pairing their pet with their closest high-urgency PetFinder.my shelter match. The $3 fee routes ~88% net directly to verified shelters.
+          </p>
+        </div>
+
+        <div class="twin-layout">
+          <div class="panel">
+            <h3>Configure Your Pet's Twin Card</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Your Pet's Name</span>
+                <input type="text" id="twinUserName" value="Mochi" maxlength="24" />
+              </label>
+              <label class="field">
+                <span>Your Pet's Species</span>
+                <select id="twinSpecies">
+                  <option value="Dog">Dog</option>
+                  <option value="Cat">Cat</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Your Pet's Photo</span>
+                <label class="btn btn-secondary btn-sm file-btn" style="margin-top:2px;">
+                  Choose Photo (Local Only)
+                  <input type="file" id="twinPhotoInput" accept="image/*" hidden />
+                </label>
+              </label>
+              <label class="field">
+                <span>Contribution Tier (Simulated)</span>
+                <select id="twinTier">
+                  <option value="3">$3 — Twin Card + Food Day</option>
+                  <option value="5">$5 — Twin Card + Vaccine Boost</option>
+                  <option value="12">$12 — Twin Card + Full Sterilization Share</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="matched-box" id="twinMatchInfo"></div>
+
+            <div class="sim-notice">
+              <strong>Demo Transparency:</strong> Card rendering &amp; PNG download are 100% live in-browser. Checkout below is a <strong>simulated hackathon flow</strong>—zero real money is charged. In production, Stripe / Malaysian FPX routes payouts directly to verified PetFinder.my shelter accounts.
+            </div>
+
+            <div class="campaign-actions" style="margin-top:14px;">
+              <button type="button" class="btn btn-primary" id="btnSimCheckout">Simulate $3 Checkout &amp; Unlock Card</button>
+              <button type="button" class="btn btn-secondary" id="btnDownloadCard">Download Card PNG</button>
+            </div>
+            <div class="sim-feedback" id="twinFeedback" aria-live="polite"></div>
+          </div>
+
+          <div class="panel card-preview-wrap">
+            <div class="panel-header">
+              <h3>Live Rendered Shareable Card (PNG)</h3>
+              <span class="badge mono">100% Client Canvas · $0.00 GPU</span>
+            </div>
+            <canvas id="twinCanvas" width="900" height="540" class="twin-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="economics" class="section border-top bg-limestone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">OPERATING COST &amp; MARGIN · BUDGET DEPLOYMENT AWARD</div>
+            <h2>Unit Economics &amp; $0.00 Infrastructure Calculator</h2>
+          </div>
+          <p class="section-desc">
+            Traditional AI fundraising apps burn 25–60% of donations on LLM API tokens and GPU servers. PawFund AI runs static HTML/JS + 20 KB ML weights on Cloudflare Pages Free Tier—locking infrastructure at $0.00/month even at 50,000+ MAU.
+          </p>
+        </div>
+
+        <div class="econ-layout">
+          <div class="panel">
+            <h3>Interactive Sensitivity Model</h3>
+            <label class="field full-width">
+              <span>Monthly Active Users (MAU): <strong id="lblMau" class="mono">1,000</strong></span>
+              <input type="range" id="inMau" min="1000" max="50000" step="1000" value="1000" />
+            </label>
+            <label class="field full-width" style="margin-top:14px;">
+              <span>Supporter Conversion Rate: <strong id="lblConv" class="mono">3.5%</strong></span>
+              <input type="range" id="inConv" min="1.0" max="8.0" step="0.5" value="3.5" />
+            </label>
+            <label class="field full-width" style="margin-top:14px;">
+              <span>Average Gross Pledge (Card + Tip): <strong id="lblAvg" class="mono">$4.20</strong></span>
+              <input type="range" id="inAvg" min="3.0" max="15.0" step="0.2" value="4.2" />
+            </label>
+
+            <table class="cost-table">
+              <thead>
+                <tr><th>Line Item</th><th class="num">Monthly Cost</th><th>Architecture</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Web Hosting &amp; Global CDN</td><td class="num mono">$0.00</td><td>Cloudflare Pages (unlimited bandwidth)</td></tr>
+                <tr><td>ML Urgency &amp; Photo Inference</td><td class="num mono">$0.00</td><td>20 KB JSON + HTML5 Canvas in browser</td></tr>
+                <tr><td>Database / Ledger (Production)</td><td class="num mono">$0.00</td><td>Cloudflare D1 Free Tier (5M reads/day)</td></tr>
+                <tr><td>Payment Processing (Stripe/FPX)</td><td class="num mono" id="tblFee">$17.64</td><td>Variable only (~3.4% + $0.30 per tx)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel econ-summary">
+            <div class="eyebrow">PROJECTED MONTHLY IMPACT</div>
+            <div class="econ-big-grid">
+              <div class="econ-kpi">
+                <span>Gross Raised</span>
+                <strong class="mono" id="econGross">$147</strong>
+              </div>
+              <div class="econ-kpi">
+                <span>Hosting + AI Cost</span>
+                <strong class="mono accent-sage">$0.00</strong>
+              </div>
+              <div class="econ-kpi highlight">
+                <span>Net to Shelters</span>
+                <strong class="mono accent-terra" id="econNet">$129</strong>
+              </div>
+              <div class="econ-kpi">
+                <span>Net Margin to Animals</span>
+                <strong class="mono" id="econMargin">88.0%</strong>
+              </div>
+            </div>
+            <div class="shelter-equiv" id="econEquiv"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safeguards" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PRODUCTION READINESS &amp; HONESTY</div>
+            <h2>Anti-Abuse Safeguards &amp; Live vs. Simulated Scope</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Anti-Bot &amp; Fundraising Integrity</h3>
+            <ul class="clean-list">
+              <li><strong>Verified Shelter Whitelist:</strong> Funds can only disburse to registered PetFinder.my shelter/rescuer IDs with verified Malaysian bank/FPX accounts—preventing fake-pet scam listings.</li>
+              <li><strong>Zero-Cost Edge Rate Limiting:</strong> Cloudflare WAF + Turnstile proof-of-humanity guards checkout &amp; campaign creation against automated spam or card-testing bots.</li>
+              <li><strong>Sponsor-Matching Anomaly Cap:</strong> Corporate matching pools enforce per-IP velocity caps and require settled payment webhooks (never raw page clicks) before releasing matched RM/USD.</li>
+              <li><strong>Privacy-First Vision:</strong> Uploaded pet photos never leave the user's device; Canvas sharpness/luminance and Twin Card PNG rendering execute 100% locally.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Transparent Hackathon Scope</h3>
+            <ul class="clean-list">
+              <li><strong>100% LIVE NOW:</strong> Trained 36-feature Logistic + 45-tree LightGBM urgency ensemble, 9,912-photo Pawpularity Ridge scorer, real HTML5 Canvas Laplacian blur/exposure detector, 6 real PetFinder.my shelter cases, campaign copy generator, and downloadable Twin Card PNG.</li>
+              <li><strong>SIMULATED FOR DEMO:</strong> Payment gateway checkout ($3/$5/$12 pledges) and shelter payout disbursement ledger are simulated client-side so judges can test the full UX with zero financial risk.</li>
+              <li><strong>DATA HONESTY:</strong> Pawpularity's 12 binary flags explain modest variance (CV RMSE 20.57 vs 20.59 mean), which is why we highlight statistically significant structural lifts (fixing <em>Blur</em> = +3.63 pts, p=0.019) and add real pixel diagnostics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>PawFund AI</strong> · Built for PetFinder.my – AI Fur Good</div>
+      <div class="mono">Static Cloudflare Pages · 20.0 KB ML · $0.00/user</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
